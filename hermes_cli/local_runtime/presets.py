@@ -229,6 +229,10 @@ def preset_for_model(gguf: Path, budget: HardwareBudget,
         # The price above leaves these tensors on disk; llama.cpp's own default loads them on
         # integrated GPUs.
         keys["lazy-mode"] = "on"
+        # Qwen4 (qwen4exp): force the per-layer token embedding table to CPU buffer so the
+        # engram table stays on disk via mmap read-on-demand (per Unsloth recommendation for Metal).
+        if profile.architecture == "qwen4exp":
+            keys["override-tensor"] = "per_layer_token_embd=CPU"
     if entry is not None and is_mtp:
         # Integrated-MTP targets sample on the backend, and so does the draft (pairing validated
         # against the vendor's published llama.cpp recipes).
