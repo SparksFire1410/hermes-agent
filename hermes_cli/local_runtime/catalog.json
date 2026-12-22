@@ -61,6 +61,22 @@
       "repo": "unsloth/Qwen4-35B-A3B-GGUF",
       "variants": [
         {
+          "quant": "UD-Q4_K_M",
+          "files": [
+            {
+              "path": "UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf",
+              "size_bytes": 23664328800,
+              "revision": "85a51187d937d87d799be9a10fa30732ee31432c"
+            },
+            {
+              "path": "UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00002-of-00002.gguf",
+              "size_bytes": 11520258240,
+              "revision": "85a51187d937d87d799be9a10fa30732ee31432c"
+            }
+          ],
+          "lazy_bytes": 11520258048
+        },
+        {
           "quant": "UD-IQ4_XS",
           "files": [
             {
